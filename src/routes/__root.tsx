@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, ScrollRestoration,
+  Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts,
 } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/navbar";
@@ -100,7 +100,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <Layout />
-        <ScrollRestoration />
       </ThemeProvider>
     </QueryClientProvider>
   );
