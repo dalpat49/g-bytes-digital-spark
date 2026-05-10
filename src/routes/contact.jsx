@@ -72,4 +72,4 @@ function Field(props) {
     </div>;
 }
 
-export default Field;
+export default Contact;
