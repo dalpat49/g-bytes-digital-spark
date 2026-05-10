@@ -26,3 +26,5 @@ function Tech() {
       </Section>
     </>;
 }
+
+export default Tech;

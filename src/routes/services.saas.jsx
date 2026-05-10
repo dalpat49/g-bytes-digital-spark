@@ -53,3 +53,5 @@ const CONTENT = {
 function Page() {
   return <ServiceTemplate c={CONTENT} />;
 }
+
+export default Page;

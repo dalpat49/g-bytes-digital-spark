@@ -32,3 +32,5 @@ function Careers() {
       </Section>
     </>;
 }
+
+export default Careers;

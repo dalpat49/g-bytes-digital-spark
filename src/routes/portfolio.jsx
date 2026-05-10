@@ -49,3 +49,5 @@ function Portfolio() {
       </Section>
     </>;
 }
+
+export default Portfolio;

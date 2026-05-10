@@ -30,3 +30,5 @@ function ServicesPage() {
       </Section>
     </>;
 }
+
+export default ServicesPage;

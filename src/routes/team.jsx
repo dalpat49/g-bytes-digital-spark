@@ -34,3 +34,5 @@ function Team() {
       </Section>
     </>;
 }
+
+export default Team;

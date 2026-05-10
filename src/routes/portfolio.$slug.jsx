@@ -39,3 +39,5 @@ function ProjectPage() {
       </Section>
     </>;
 }
+
+export default ProjectPage;

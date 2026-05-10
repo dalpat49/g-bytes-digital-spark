@@ -64,3 +64,5 @@ function About() {
       </Section>
     </>;
 }
+
+export default About;

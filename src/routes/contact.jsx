@@ -71,3 +71,5 @@ function Field(props) {
       <input {...rest} className="mt-2 h-11 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-none focus:ring-2 focus:ring-[var(--neon)]" />
     </div>;
 }
+
+export default Field;

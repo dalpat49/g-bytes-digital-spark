@@ -260,3 +260,5 @@ function Home() {
       <Newsletter />
     </>;
 }
+
+export default Home;

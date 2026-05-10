@@ -55,3 +55,5 @@ function Pricing() {
       </Section>
     </>;
 }
+
+export default Pricing;
