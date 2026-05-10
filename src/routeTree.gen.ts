@@ -10,13 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesWebDevelopmentRouteImport } from './routes/services.web-development'
+import { Route as ServicesUiUxRouteImport } from './routes/services.ui-ux'
+import { Route as ServicesSaasRouteImport } from './routes/services.saas'
+import { Route as ServicesErpCrmRouteImport } from './routes/services.erp-crm'
+import { Route as ServicesAppDevelopmentRouteImport } from './routes/services.app-development'
+import { Route as ServicesApiRouteImport } from './routes/services.api'
+import { Route as ServicesAiRouteImport } from './routes/services.ai'
+import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -34,37 +47,134 @@ const ServicesWebDevelopmentRoute = ServicesWebDevelopmentRouteImport.update({
   path: '/web-development',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ServicesUiUxRoute = ServicesUiUxRouteImport.update({
+  id: '/ui-ux',
+  path: '/ui-ux',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesSaasRoute = ServicesSaasRouteImport.update({
+  id: '/saas',
+  path: '/saas',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesErpCrmRoute = ServicesErpCrmRouteImport.update({
+  id: '/erp-crm',
+  path: '/erp-crm',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesAppDevelopmentRoute = ServicesAppDevelopmentRouteImport.update({
+  id: '/app-development',
+  path: '/app-development',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesApiRoute = ServicesApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesAiRoute = ServicesAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => PortfolioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/services/ai': typeof ServicesAiRoute
+  '/services/api': typeof ServicesApiRoute
+  '/services/app-development': typeof ServicesAppDevelopmentRoute
+  '/services/erp-crm': typeof ServicesErpCrmRoute
+  '/services/saas': typeof ServicesSaasRoute
+  '/services/ui-ux': typeof ServicesUiUxRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/services/ai': typeof ServicesAiRoute
+  '/services/api': typeof ServicesApiRoute
+  '/services/app-development': typeof ServicesAppDevelopmentRoute
+  '/services/erp-crm': typeof ServicesErpCrmRoute
+  '/services/saas': typeof ServicesSaasRoute
+  '/services/ui-ux': typeof ServicesUiUxRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
+  '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/services/ai': typeof ServicesAiRoute
+  '/services/api': typeof ServicesApiRoute
+  '/services/app-development': typeof ServicesAppDevelopmentRoute
+  '/services/erp-crm': typeof ServicesErpCrmRoute
+  '/services/saas': typeof ServicesSaasRoute
+  '/services/ui-ux': typeof ServicesUiUxRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/services' | '/services/web-development'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/portfolio'
+    | '/services'
+    | '/portfolio/$slug'
+    | '/services/ai'
+    | '/services/api'
+    | '/services/app-development'
+    | '/services/erp-crm'
+    | '/services/saas'
+    | '/services/ui-ux'
+    | '/services/web-development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/services' | '/services/web-development'
-  id: '__root__' | '/' | '/about' | '/services' | '/services/web-development'
+  to:
+    | '/'
+    | '/about'
+    | '/portfolio'
+    | '/services'
+    | '/portfolio/$slug'
+    | '/services/ai'
+    | '/services/api'
+    | '/services/app-development'
+    | '/services/erp-crm'
+    | '/services/saas'
+    | '/services/ui-ux'
+    | '/services/web-development'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/portfolio'
+    | '/services'
+    | '/portfolio/$slug'
+    | '/services/ai'
+    | '/services/api'
+    | '/services/app-development'
+    | '/services/erp-crm'
+    | '/services/saas'
+    | '/services/ui-ux'
+    | '/services/web-development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  PortfolioRoute: typeof PortfolioRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
 }
 
@@ -75,6 +185,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -98,14 +215,87 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesWebDevelopmentRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/services/ui-ux': {
+      id: '/services/ui-ux'
+      path: '/ui-ux'
+      fullPath: '/services/ui-ux'
+      preLoaderRoute: typeof ServicesUiUxRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/saas': {
+      id: '/services/saas'
+      path: '/saas'
+      fullPath: '/services/saas'
+      preLoaderRoute: typeof ServicesSaasRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/erp-crm': {
+      id: '/services/erp-crm'
+      path: '/erp-crm'
+      fullPath: '/services/erp-crm'
+      preLoaderRoute: typeof ServicesErpCrmRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/app-development': {
+      id: '/services/app-development'
+      path: '/app-development'
+      fullPath: '/services/app-development'
+      preLoaderRoute: typeof ServicesAppDevelopmentRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/api': {
+      id: '/services/api'
+      path: '/api'
+      fullPath: '/services/api'
+      preLoaderRoute: typeof ServicesApiRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/ai': {
+      id: '/services/ai'
+      path: '/ai'
+      fullPath: '/services/ai'
+      preLoaderRoute: typeof ServicesAiRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/portfolio/$slug': {
+      id: '/portfolio/$slug'
+      path: '/$slug'
+      fullPath: '/portfolio/$slug'
+      preLoaderRoute: typeof PortfolioSlugRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
   }
 }
 
+interface PortfolioRouteChildren {
+  PortfolioSlugRoute: typeof PortfolioSlugRoute
+}
+
+const PortfolioRouteChildren: PortfolioRouteChildren = {
+  PortfolioSlugRoute: PortfolioSlugRoute,
+}
+
+const PortfolioRouteWithChildren = PortfolioRoute._addFileChildren(
+  PortfolioRouteChildren,
+)
+
 interface ServicesRouteChildren {
+  ServicesAiRoute: typeof ServicesAiRoute
+  ServicesApiRoute: typeof ServicesApiRoute
+  ServicesAppDevelopmentRoute: typeof ServicesAppDevelopmentRoute
+  ServicesErpCrmRoute: typeof ServicesErpCrmRoute
+  ServicesSaasRoute: typeof ServicesSaasRoute
+  ServicesUiUxRoute: typeof ServicesUiUxRoute
   ServicesWebDevelopmentRoute: typeof ServicesWebDevelopmentRoute
 }
 
 const ServicesRouteChildren: ServicesRouteChildren = {
+  ServicesAiRoute: ServicesAiRoute,
+  ServicesApiRoute: ServicesApiRoute,
+  ServicesAppDevelopmentRoute: ServicesAppDevelopmentRoute,
+  ServicesErpCrmRoute: ServicesErpCrmRoute,
+  ServicesSaasRoute: ServicesSaasRoute,
+  ServicesUiUxRoute: ServicesUiUxRoute,
   ServicesWebDevelopmentRoute: ServicesWebDevelopmentRoute,
 }
 
@@ -116,6 +306,7 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  PortfolioRoute: PortfolioRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
