@@ -37,9 +37,34 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-:root {
+:root, .light {
   --radius: 0.875rem;
-  /* Dark by default — premium neon */
+  /* Light, airy default */
+  --background: oklch(0.995 0.003 250);
+  --foreground: oklch(0.18 0.03 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 265);
+  --primary: oklch(0.55 0.2 260);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.2 0.03 265);
+  --muted: oklch(0.965 0.008 250);
+  --muted-foreground: oklch(0.45 0.03 260);
+  --accent: oklch(0.62 0.22 320);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.6 0.23 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.18 0.03 265 / 0.1);
+  --input: oklch(0.18 0.03 265 / 0.1);
+  --ring: oklch(0.55 0.2 260);
+  --neon: oklch(0.55 0.2 260);     /* indigo-blue */
+  --neon-2: oklch(0.62 0.22 320);  /* magenta */
+  --grid: oklch(0.18 0.03 265 / 0.06);
+}
+
+.dark {
   --background: oklch(0.16 0.02 265);
   --foreground: oklch(0.97 0.01 250);
   --card: oklch(0.21 0.025 265);
@@ -59,32 +84,9 @@
   --border: oklch(1 0 0 / 0.08);
   --input: oklch(1 0 0 / 0.1);
   --ring: oklch(0.78 0.18 195);
-  --neon: oklch(0.78 0.18 195);   /* cyan */
-  --neon-2: oklch(0.7 0.22 320);  /* magenta */
+  --neon: oklch(0.78 0.18 195);
+  --neon-2: oklch(0.7 0.22 320);
   --grid: oklch(1 0 0 / 0.05);
-}
-
-.light {
-  --background: oklch(0.99 0.005 250);
-  --foreground: oklch(0.18 0.03 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.03 265);
-  --primary: oklch(0.55 0.18 240);
-  --primary-foreground: oklch(0.99 0.005 250);
-  --secondary: oklch(0.95 0.01 250);
-  --secondary-foreground: oklch(0.2 0.03 265);
-  --muted: oklch(0.96 0.008 250);
-  --muted-foreground: oklch(0.45 0.03 260);
-  --accent: oklch(0.6 0.22 320);
-  --accent-foreground: oklch(0.99 0 0);
-  --border: oklch(0.18 0.03 265 / 0.1);
-  --input: oklch(0.18 0.03 265 / 0.1);
-  --ring: oklch(0.55 0.18 240);
-  --neon: oklch(0.55 0.18 240);
-  --neon-2: oklch(0.6 0.22 320);
-  --grid: oklch(0.18 0.03 265 / 0.06);
 }
 
 @layer base {
