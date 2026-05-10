@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { PageHero, Section } from "@/components/site/sections";
 import { ArrowLeft, Check } from "lucide-react";
+import { projects } from "@/lib/site-data";
 function ProjectPage() {
-  const { project: p } = Route.useLoaderData();
+  const { slug } = useParams();
+  const p = projects.find((x) => x.slug === slug) || projects[0];
   return <>
       <Section className="pt-0">
         <Link to="/portfolio" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All projects</Link>
