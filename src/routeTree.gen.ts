@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -27,6 +28,11 @@ import { Route as ServicesApiRouteImport } from './routes/services.api'
 import { Route as ServicesAiRouteImport } from './routes/services.ai'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechnologiesRoute = TechnologiesRouteImport.update({
   id: '/technologies',
   path: '/technologies',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRouteWithChildren
   '/team': typeof TeamRoute
   '/technologies': typeof TechnologiesRoute
+  '/testimonials': typeof TestimonialsRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRouteWithChildren
   '/team': typeof TeamRoute
   '/technologies': typeof TechnologiesRoute
+  '/testimonials': typeof TestimonialsRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRouteWithChildren
   '/team': typeof TeamRoute
   '/technologies': typeof TechnologiesRoute
+  '/testimonials': typeof TestimonialsRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/technologies'
+    | '/testimonials'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/technologies'
+    | '/testimonials'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/technologies'
+    | '/testimonials'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -241,10 +253,18 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRouteWithChildren
   TeamRoute: typeof TeamRoute
   TechnologiesRoute: typeof TechnologiesRoute
+  TestimonialsRoute: typeof TestimonialsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/technologies': {
       id: '/technologies'
       path: '/technologies'
@@ -413,6 +433,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRouteWithChildren,
   TeamRoute: TeamRoute,
   TechnologiesRoute: TechnologiesRoute,
+  TestimonialsRoute: TestimonialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
