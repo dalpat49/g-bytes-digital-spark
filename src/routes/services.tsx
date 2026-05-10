@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section } from "@/components/site/sections";
 import { services } from "@/lib/site-data";
 import { ArrowUpRight } from "lucide-react";
@@ -43,7 +43,7 @@ function ServicesPage() {
               </div>
             );
             return isFeatured ? (
-              <Link key={s.slug} to={`/services/${s.slug}` as string}>{inner}</Link>
+              <a key={s.slug} href={`/services/${s.slug}`}>{inner}</a>
             ) : <div key={s.slug}>{inner}</div>;
           })}
         </div>
