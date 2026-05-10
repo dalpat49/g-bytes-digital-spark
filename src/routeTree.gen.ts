@@ -9,7 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -22,9 +24,19 @@ import { Route as ServicesApiRouteImport } from './routes/services.api'
 import { Route as ServicesAiRouteImport } from './routes/services.ai'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 
+const TechnologiesRoute = TechnologiesRouteImport.update({
+  id: '/technologies',
+  path: '/technologies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -87,7 +99,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRouteWithChildren
+  '/technologies': typeof TechnologiesRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -101,7 +115,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRouteWithChildren
+  '/technologies': typeof TechnologiesRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -116,7 +132,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRouteWithChildren
+  '/technologies': typeof TechnologiesRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/ai': typeof ServicesAiRoute
   '/services/api': typeof ServicesApiRoute
@@ -132,7 +150,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/portfolio'
+    | '/pricing'
     | '/services'
+    | '/technologies'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -146,7 +166,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/portfolio'
+    | '/pricing'
     | '/services'
+    | '/technologies'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -160,7 +182,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/portfolio'
+    | '/pricing'
     | '/services'
+    | '/technologies'
     | '/portfolio/$slug'
     | '/services/ai'
     | '/services/api'
@@ -175,16 +199,32 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
+  PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  TechnologiesRoute: typeof TechnologiesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/technologies': {
+      id: '/technologies'
+      path: '/technologies'
+      fullPath: '/technologies'
+      preLoaderRoute: typeof TechnologiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -307,7 +347,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
+  PricingRoute: PricingRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  TechnologiesRoute: TechnologiesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
